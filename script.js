@@ -67,29 +67,6 @@ form.onsubmit = event => {
   draft.scrollIntoView({block:"nearest"});
 };
 
-// TEMP Local book order preview. No payment or submission.
-const order = document.querySelector('[aria-labelledby="order-title"]');
-const copies = order.querySelector("#copies");
-const bookTitle = order.querySelector("#order-title");
-document.querySelectorAll("[data-book]").forEach(button => {
-  button.onclick = () => {
-    bookTitle.textContent = button.closest("article").querySelector("h3").textContent;
-    copies.value = "1";
-    order.showModal();
-  };
-});
-order.querySelector(".dismiss").onclick = () => order.close();
-order.querySelector("#save-order").onclick = () => {
-  if (!copies.reportValidity()) return;
-  const text = ["Draft only — no order placed", bookTitle.textContent, "Nora Venn",
-    "Hardcover copies: " + copies.valueAsNumber].join("\n");
-  const link = document.createElement("a");
-  link.href = URL.createObjectURL(new Blob([text], {type:"text/plain;charset=utf-8"}));
-  link.download = bookTitle.textContent + " - draft.txt";
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
-};
-
 const reader = document.querySelector(".reader");
 reader.querySelector(".dismiss").onclick = () => reader.close();
 document.querySelectorAll("[data-excerpt]").forEach(button => {
